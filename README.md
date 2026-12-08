@@ -23,6 +23,8 @@ A edição de teste usa o identificador **`com.mundodedescobertas.app.familia`**
 
 A 0.7.0 usa o mesmo pacote da 0.6.1 Família, com código de versão 8. Para preservar as criações e preferências, instale a nova pré-release assinada sobre a Família existente. O certificado público é verificado antes de publicar. Consulte as [releases](https://github.com/BBPACHECO/mundinho-do-vivi_v4/releases) para ver as versões disponíveis.
 
+A publicação da 0.7.0 está pendente de assinatura com a chave Família original. Veja os [resultados da compilação e da publicação](docs/VALIDACAO.md).
+
 Downloads da edição Família 0.6.1: [APK para o Galaxy A57](https://github.com/BBPACHECO/mundinho-do-vivi_v4/releases/download/v0.6.1-familia/Mundinho-do-Vivi-0.6.1-Galaxy-A57.apk), [instalador compactado](https://github.com/BBPACHECO/mundinho-do-vivi_v4/releases/download/v0.6.1-familia/Mundinho-do-Vivi-0.6.1-instalar.zip) e [notas da pré-release](https://github.com/BBPACHECO/mundinho-do-vivi_v4/releases/tag/v0.6.1-familia). Os links ficam disponíveis quando o workflow de publicação termina com sucesso.
 
 Abra **Meus Arquivos → Downloads** e toque no APK. Se baixou o ZIP, extraia primeiro. Autorize a instalação somente pela fonte usada para abrir o arquivo, se o Android solicitar. No aplicativo, entre em **Caretas Divertidas → Meu Miniestúdio**.

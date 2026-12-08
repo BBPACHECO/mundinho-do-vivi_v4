@@ -1,4 +1,21 @@
-# Validação — 0.6.1-familia — 27/10/2026
+# Validação — 0.7.0-familia — 08/12/2026
+
+Código executável validado no commit `007d5fb`, em Linux com JDK 17 e Android SDK 35.
+
+| Verificação | Resultado |
+|---|---|
+| `assembleDebug` e `assembleDebugAndroidTest` | APK e APK de instrumentação compilados |
+| `testDebugUnitTest` | 76 testes executados, zero falhas, erros ou ignorados |
+| `lintDebug` | Zero erros e 33 avisos |
+| Narração incorporada | 410 MP3 decodificados e conferidos com o manifesto. APK verificado para reprodução por descritor de arquivo |
+| Variante release Família arm64 | Código Kotlin e Java compilado e lint vital concluído. Manifesto com `com.mundodedescobertas.app.familia`, código 8 e versão 0.7.0-familia. Empacotamento exige o keystore original |
+| Aplicativo para Android físico | Instalação, voz do aparelho e validação sensorial pendentes no Galaxy A57 |
+
+Os testes locais exercitam navegação, ambos os botões Voltar, preferências no DataStore, bloqueio adulto, controle das etapas e reprodução simulada. A compilação do APK de instrumentação prepara testes para Android. A execução em aparelho físico está no [checklist do Galaxy A57](CHECKLIST_GALAXY_A57.md). Consulte os [testes de runtime](TESTES_RUNTIME.md) para o escopo da revisão de áudio.
+
+O [CI da main](https://github.com/BBPACHECO/mundinho-do-vivi_v4/actions/runs/48094220690) também passou nos testes e montou o APK debug arm64. O [workflow de publicação da 0.7.0](https://github.com/BBPACHECO/mundinho-do-vivi_v4/actions/runs/48094226410) passou na etapa de compilação e validação. A assinatura parou porque o workflow não tem a configuração da chave original da Família. O certificado do APK publicado da 0.6.1 foi conferido e corresponde à impressão digital em `docs/FAMILIA_CERT_SHA256.txt`. A release 0.7.0 segue pendente até que um ambiente seguro possa usar a chave original.
+
+## Histórico — 0.6.1-familia — 27/10/2026
 
 Ambiente Linux, JDK 17, Gradle 8.11.1, AGP 8.9.2, Kotlin 2.1.20 e Android SDK 35/Build Tools 35.0.0. Data em horário de Brasília. O [relatório anterior](HISTORICO_VALIDACAO_0_5.md) preserva a evidência da versão 0.5; o [histórico 0.6.0](HISTORICO_VALIDACAO_0_6_0.md) registra a primeira entrega do editor.
 
