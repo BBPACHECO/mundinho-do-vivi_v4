@@ -3,6 +3,9 @@ package com.mundodedescobertas.app.ui.screens
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import androidx.core.net.toUri
+import androidx.compose.foundation.selection.selectable
+import com.mundodedescobertas.app.audio.NarrationOption
+import com.mundodedescobertas.app.BuildConfig
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
@@ -21,12 +25,12 @@ import com.mundodedescobertas.app.data.*
 import kotlin.math.roundToInt
 
 @Composable
-fun ParentsScreen(settings: ChildPreferences, voiceAvailable: Boolean, update: ((ChildPreferences) -> ChildPreferences) -> Unit, onOpenArtLibrary: () -> Unit, onOpenCredits: () -> Unit, onOpenRecordings: () -> Unit, onTestVoice: () -> Unit, onOpenVideos: () -> Unit) {
+fun ParentsScreen(settings: ChildPreferences, voiceOptions: List<NarrationOption>, update: ((ChildPreferences) -> ChildPreferences) -> Unit, onOpenArtLibrary: () -> Unit, onOpenCredits: () -> Unit, onOpenRecordings: () -> Unit, onTestVoice: (String) -> Unit, onOpenVideos: () -> Unit, onOpenRoutines: () -> Unit) {
     var name by rememberSaveable(settings.childName) { mutableStateOf(settings.childName) }
     var externalConfirm by remember { mutableStateOf(false) }
     var browserError by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
+    Column(Modifier.fillMaxSize().testTag("parents_settings").verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=12.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
         Text("Cada criança tem seu ritmo",style=MaterialTheme.typography.headlineMedium)
         Text("As preferências ficam apenas neste aparelho. O salvamento é automático, exceto o nome, que tem seu próprio botão.",style=MaterialTheme.typography.bodyLarge)
         SettingsGroup("Um mundo com seu nome") {
@@ -46,8 +50,27 @@ fun ParentsScreen(settings: ChildPreferences, voiceAvailable: Boolean, update: (
             ToggleSetting("Narração", "Falas curtas, acionadas pelo toque; sem elogios repetidos a cada ação.",settings.narrationEnabled){v->update{it.copy(narrationEnabled=v)}}
             SettingSlider("Volume da narração",settings.narrationVolume,onChange={v->update{it.copy(narrationVolume=v)}})
             SettingSlider("Volume dos efeitos",settings.effectsVolume,onChange={v->update{it.copy(effectsVolume=v)}})
-            Text(if(voiceAvailable) "Voz pt-BR offline encontrada no aparelho. A naturalidade depende do mecanismo instalado." else "Nenhuma voz pt-BR offline foi encontrada. O app continua funcionando sem fala. Instale uma voz em português nas configurações de texto para voz do Android e reabra o app.",style=MaterialTheme.typography.bodyMedium)
-            OutlinedButton(onClick=onTestVoice,enabled=voiceAvailable && settings.narrationEnabled && settings.effectiveNarrationVolume>0f,modifier=Modifier.heightIn(min=48.dp)){Text("Ouvir a voz")}
+            val selected = voiceOptions.firstOrNull { it.id == settings.narrationVoice } ?: voiceOptions.firstOrNull()
+            voiceOptions.forEach { option ->
+                val isSelected = option == selected
+                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    .selectable(isSelected, role = Role.RadioButton, onClick = { update { it.copy(narrationVoice = option.id) } }),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RadioButton(selected = isSelected, onClick = null)
+                    Text(option.label)
+                }
+                OutlinedButton(onClick = { onTestVoice(option.id) },
+                    enabled = settings.narrationEnabled && settings.effectiveNarrationVolume > 0f,
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = "Ouvir amostra: ${option.label}" }) {
+                    Text("Ouvir amostra")
+                }
+            }
+            if (voiceOptions.none { it.id.isNotEmpty() }) {
+                Text("Para ouvir falas variáveis, instale uma voz em português nas configurações de texto para voz do Android e reabra o app.")
+            }
+        }
+        SettingsGroup("Minha Rotina") {
+            Button(onClick = onOpenRoutines, modifier = Modifier.heightIn(min = 48.dp)) { Text("Organizar Minha Rotina") }
         }
         SettingsGroup("Ritmo das atividades") {
             Text("Escolha a velocidade, a dificuldade e a quantidade de elementos das brincadeiras. O Modo Calminho suaviza as opções sem apagar suas escolhas.",style=MaterialTheme.typography.bodyMedium)
@@ -87,7 +110,7 @@ fun ParentsScreen(settings: ChildPreferences, voiceAvailable: Boolean, update: (
             Text("As atividades de pintura, música, aprendizagem, jogos, câmera e edição de vídeo continuam locais. A câmera é opcional; o microfone só é solicitado para gravar a voz na janelinha do Miniestúdio. Não pedimos localização ou acesso amplo ao armazenamento. Preferências e criações ficam no aparelho, com backup automático desativado. Meus Vídeos usa internet e o serviço do YouTube, que recebe as pesquisas e dados de reprodução e pode exibir anúncios e recomendações conforme suas políticas. As fotos, gravações e vídeos locais não são enviados ao YouTube pelo aplicativo.",style=MaterialTheme.typography.bodyLarge)
         }
         SettingsGroup("Créditos e versão") {
-            Text("Mundinho do Vivi · 0.5.0 · Teste em família\nArte vetorial original, atividades locais e detector facial com modelo incluído no aplicativo.\n\nA voz usa o pacote pt-BR offline do Android. A disponibilidade e a naturalidade dependem do aparelho.",style=MaterialTheme.typography.bodyMedium)
+            Text("Mundinho do Vivi · ${BuildConfig.VERSION_NAME} · Teste em família\nArte vetorial original, atividades locais e detector facial com modelo incluído no aplicativo.\n\nA voz incorporada é sintética. Falas ausentes podem usar uma voz em português instalada no Android.",style=MaterialTheme.typography.bodyMedium)
             OutlinedButton(onClick=onOpenCredits,modifier=Modifier.heightIn(min=48.dp)) { Text("Ver créditos e licenças") }
         }
         Spacer(Modifier.height(16.dp))

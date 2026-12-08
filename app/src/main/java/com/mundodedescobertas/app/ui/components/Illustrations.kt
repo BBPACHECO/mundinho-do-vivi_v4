@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.drawscope.*
 import com.mundodedescobertas.app.ui.theme.Ink
 import kotlin.math.*
 
-enum class Scene { ATELIER, DJ, DISCOVER, GAMES, CAMERA, VIDEOS, MASCOT }
+enum class Scene { ATELIER, DJ, DISCOVER, GAMES, CAMERA, VIDEOS, ROUTINES, FEELINGS, MASCOT }
 
 /** Ilustrações vetoriais originais. Sem bitmaps externos, emojis ou dependências de rede. */
 @Composable
@@ -30,6 +30,8 @@ fun Illustration(scene: Scene, modifier: Modifier = Modifier, happy: Boolean = f
                     Scene.GAMES -> games()
                     Scene.CAMERA -> camera()
                     Scene.VIDEOS -> videos()
+                    Scene.ROUTINES -> routines()
+                    Scene.FEELINGS -> feelings()
                 }
             }
         }
@@ -40,6 +42,23 @@ private val Peach = Color(0xFFFFAD94)
 private val Mint = Color(0xFF8FCDB2)
 private val Yellow = Color(0xFFFFD880)
 private val Blue = Color(0xFF8EBDE3)
+private fun DrawScope.routines() {
+    drawRoundRect(Purple, Offset(15f, 23f), Size(90f, 84f), CornerRadius(16f))
+    drawRoundRect(Color.White, Offset(22f, 48f), Size(76f, 52f), CornerRadius(10f))
+    listOf(36f, 84f).forEach { x -> line(Offset(x, 16f), Offset(x, 32f), Ink, 6f) }
+    listOf(39f, 60f, 81f).forEach { x ->
+        drawCircle(Mint, 6f, Offset(x, 65f))
+        drawCircle(Yellow, 6f, Offset(x, 84f))
+    }
+}
+
+private fun DrawScope.feelings() {
+    val tail = Path().apply { moveTo(31f, 77f); lineTo(25f, 106f); lineTo(56f, 89f); close() }
+    drawPath(tail, Peach)
+    drawRoundRect(Peach, Offset(12f, 23f), Size(96f, 70f), CornerRadius(26f))
+    face(60f, 55f, 16f)
+}
+
 private fun DrawScope.videos() {
     drawRoundRect(Purple, Offset(8f,28f), Size(104f,70f), CornerRadius(18f))
     drawRoundRect(Color(0xFFF9DAE6), Offset(15f,35f), Size(90f,56f), CornerRadius(12f))

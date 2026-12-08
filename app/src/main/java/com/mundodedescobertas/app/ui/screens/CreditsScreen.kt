@@ -38,7 +38,7 @@ fun CreditsScreen() {
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),verticalArrangement=Arrangement.spacedBy(20.dp)) {
         Text("Feito com carinho e respeito",style=MaterialTheme.typography.headlineMedium)
-        Text("As atividades, fotos, pinturas e músicas ficam no aparelho. O aplicativo não tem permissão de internet, não envia imagens e não utiliza anúncios ou cadastro.",style=MaterialTheme.typography.bodyLarge)
+        Text("Fotos, pinturas, músicas e escolhas dos cartões ficam no aparelho. Meus Vídeos usa a internet para abrir o YouTube, que pode exibir anúncios e recomendações.",style=MaterialTheme.typography.bodyLarge)
         Text(notices,style=MaterialTheme.typography.bodyMedium)
     }
 }

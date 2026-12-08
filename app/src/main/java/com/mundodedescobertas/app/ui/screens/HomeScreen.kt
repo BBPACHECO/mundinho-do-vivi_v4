@@ -37,6 +37,8 @@ enum class ActivityArea(val route: String, val title: String, val subtitle: Stri
     GAMES("games", "Meus Joguinhos", "Pequenas grandes aventuras", Color(0xFFDFF0E5), Scene.GAMES),
     CAMERA("camera", "Caretas Divertidas", "Um mundo de caras engraçadas", Color(0xFFDDEDF9), Scene.CAMERA),
     VIDEOS("videos", "Meus Vídeos", "Escolhidos com carinho", Color(0xFFF9DAE6), Scene.VIDEOS),
+    ROUTINES("routines", "Minha Rotina", "Um passo de cada vez", Color(0xFFFFE9B4), Scene.ROUTINES),
+    FEELINGS("feelings", "Como estou hoje", "Sentimentos, necessidades e dor", Color(0xFFFADCE8), Scene.FEELINGS),
 }
 
 @Composable

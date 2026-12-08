@@ -1,6 +1,6 @@
-# Mundinho do Vivi — 0.6.1 · teste em família
+# Mundinho do Vivi — 0.7.0 · teste em família
 
-Aplicativo Android **nativo em Kotlin e Jetpack Compose**, com seis acessos na tela inicial. As atividades de criação e aprendizagem são locais; **Meus Vídeos** é uma seção opcional online do YouTube. Requer Android 10 ou superior (API 29); compilação e target SDK 35. A seção do YouTube usa WebView para a pesquisa dos responsáveis e o player oficial incorporado.
+Aplicativo Android **nativo em Kotlin e Jetpack Compose**, com oito acessos na tela inicial. As atividades de criação e aprendizagem são locais; **Meus Vídeos** é uma seção opcional online do YouTube. Requer Android 10 ou superior (API 29); compilação e target SDK 35. A seção do YouTube usa WebView para a pesquisa dos responsáveis e o player oficial incorporado.
 
 A versão 0.6 acrescenta o **Meu Miniestúdio**, dentro de **Caretas Divertidas**. O código atual também inclui **Meus Vídeos**, com uma lista escolhida pelos responsáveis. É uma edição de teste familiar; ainda há requisitos do projeto original e testes físicos pendentes. Consulte o [estado e as limitações](docs/ESTADO_DO_PROJETO.md) e os [resultados de validação](docs/VALIDACAO.md). Os links de releases abaixo correspondem às entregas publicadas e não comprovam que alterações locais já foram distribuídas.
 
@@ -8,16 +8,20 @@ A versão 0.6 acrescenta o **Meu Miniestúdio**, dentro de **Caretas Divertidas*
 
 - **Meu Ateliê:** 22 desenhos originais em oito categorias, 48 cores, cor RGB personalizada, preenchimento de regiões, pincel e borracha com espessuras, três carimbos, dez passos de desfazer/refazer, zoom, rascunho automático e exportação explícita à galeria. Importação adulta de PNG, JPG e primeira página de PDF.
 - **Meu DJ:** dois decks, 16 ritmos originais, 32 pads CC0 locais, BPM, crossfader, volume, sequenciador de 16 passos e gravação WAV diretamente do mixer, sem microfone. Reprodução, exportação e gestão adulta das gravações. A biblioteca possui corvo real, mas ainda faltam latidos, miados e vários outros animais e objetos pedidos.
-- **Descobrir:** 26 letras com dez entradas por letra, palavras, frases e ilustrações vetoriais procedurais; números de 0 a 30 e contagem por toque. O Modo Calminho divide objetos em grupos sem mudar a quantidade. Algumas imagens de categoria são explicitamente legendadas. Narração opcional com voz pt-BR offline do Android.
+- **Descobrir:** 26 letras com dez entradas por letra, palavras, frases e ilustrações vetoriais procedurais; números de 0 a 30 e contagem por toque. O Modo Calminho divide objetos em grupos sem mudar a quantidade. Algumas imagens de categoria são explicitamente legendadas. Narração pt-BR incorporada para letras, números e palavras.
 - **Meus Joguinhos:** voo por obstáculos, corrida de três pistas, construção em grade com salvamento, bolhas, memória, quebra-cabeça retangular, formas e contagem. Controles de toque, pausa, reinício e ajustes sensoriais.
 - **Caretas Divertidas:** CameraX e ML Kit com modelo incluído, sete acessórios ou máscaras rastreados em 2D e cinco deformações reais de pixels. Troca de câmera, gesto para mudar filtro e fotografia filtrada salva somente após confirmação. O rastreamento não representa reconstrução 3D.
 - **Meu Miniestúdio:** escolha de vídeo local, cinco opções de cor, seis emojis com posição, tamanho e intervalo, sons engraçados na linha do tempo e filtros de voz original, neném, grave e robô. Grava uma janelinha da câmera enquanto o vídeo passa, com voz opcional. Renderiza um novo MP4 antes de salvar. Veja [como usar e os limites](docs/VIDEO_EDITOR.md).
 - **Meus Vídeos:** lista local de vídeos do YouTube aprovados pelos responsáveis, pesquisa por título nessa lista e reprodução pelo player oficial dentro do app. A área adulta permite pesquisar no site do YouTube e aprovar um vídeo, ou cadastrar seu link e título. Exige internet para pesquisa online e reprodução; não incorpora o YouTube Kids nem seus filtros. Veja [como configurar e os limites](docs/VIDEOS_YOUTUBE.md).
+- **Minha Rotina:** 11 sequências com introdução, figuras, narração, controle de passos e opção de pular. Abra **Responsáveis → Organizar Minha Rotina** para mudar a ordem. **Hora do remédio** começa desativada e incentiva chamar um adulto.
+- **Como estou hoje:** 24 cartões falados para comunicar sentimentos, necessidades e dor. As figuras de dor destacam as regiões do corpo. As escolhas da criança são usadas apenas para reproduzir a frase do cartão.
 - **Responsáveis:** verificação adulta, nome, volumes, narração, animação, velocidade, dificuldade, redução de estímulos, vibração, limite de elementos, Modo Calminho, lembrete de pausa, bibliotecas e créditos. O acesso adulto é bloqueado novamente em segundo plano.
 
 ## Instalação e preservação das criações
 
-A nova edição de teste usa o identificador **`com.mundodedescobertas.app.familia`** e aparece no celular como **Mundinho do Vivi • Família**. Ela instala ao lado da versão 0.5, preservando o aplicativo anterior e suas criações. Os dados das duas edições ficam separados; não há migração automática. Mantenha a versão antiga enquanto houver criações que queira guardar.
+A edição de teste usa o identificador **`com.mundodedescobertas.app.familia`** e aparece no celular como **Mundinho do Vivi • Família**. Ela instala ao lado da versão 0.5, preservando o aplicativo anterior e suas criações. Os dados das duas edições ficam separados; não há migração automática. Mantenha a versão antiga enquanto houver criações que queira guardar.
+
+A 0.7.0 usa o mesmo pacote da 0.6.1 Família, com código de versão 8. Para preservar as criações e preferências, instale a nova pré-release assinada sobre a Família existente. O certificado público é verificado antes de publicar. Consulte as [releases](https://github.com/BBPACHECO/mundinho-do-vivi_v4/releases) para ver as versões disponíveis.
 
 Downloads da edição Família 0.6.1: [APK para o Galaxy A57](https://github.com/BBPACHECO/mundinho-do-vivi_v4/releases/download/v0.6.1-familia/Mundinho-do-Vivi-0.6.1-Galaxy-A57.apk), [instalador compactado](https://github.com/BBPACHECO/mundinho-do-vivi_v4/releases/download/v0.6.1-familia/Mundinho-do-Vivi-0.6.1-instalar.zip) e [notas da pré-release](https://github.com/BBPACHECO/mundinho-do-vivi_v4/releases/tag/v0.6.1-familia). Os links ficam disponíveis quando o workflow de publicação termina com sucesso.
 
@@ -33,7 +37,7 @@ O seletor do Android abre somente o arquivo escolhido. O original do vídeo é p
 
 Ao abrir a pesquisa online ou o player, o YouTube recebe as pesquisas e os dados necessários ao serviço e aplica suas próprias políticas. Pode haver anúncios, recomendações, links, cookies e restrições de reprodução. A aprovação de um vídeo organiza a lista inicial; não transforma o serviço em YouTube Kids nem garante uma experiência fechada. Não há download ou extração dos arquivos do YouTube pelo aplicativo.
 
-Uma voz pt-BR local precisa estar instalada nas configurações de texto para voz do Android para haver narração em modo avião. Sem ela, o app funciona visualmente sem fala. A naturalidade depende do pacote instalado. Os filtros de voz do editor alteram o áudio original inteiro, incluindo música; não isolam fala automaticamente.
+A voz feminina pt-BR **sintética** incorporada toca em modo avião. Em **Responsáveis → Som e narração**, ouça amostras, selecione a voz e ajuste o volume. A voz instalada no Android cobre as falas ausentes, se estiver disponível offline. A interface continua disponível em silêncio quando nenhuma opção pode falar. Veja fontes, licenças e créditos em [Créditos de áudio](docs/CREDITOS_AUDIO.md).
 
 ## Android Studio e compilação
 
@@ -59,9 +63,7 @@ Para compilar a edição Família, configure de forma privada `VIVI_FAMILY_KEYST
 
 Saída: `app/build/outputs/apk/release/app-release.apk`. A chave de teste criada para esta edição fica fora do repositório. Somente sua impressão digital pública está em [FAMILIA_CERT_SHA256.txt](docs/FAMILIA_CERT_SHA256.txt). Não versione keystores, senhas ou metadados privados. Preserve uma cópia segura da mesma chave antes de depender de atualizações futuras. A chave de teste não é a chave de produção da Play.
 
-O workflow `gerar-apk.yml` compila e valida debug. Seu job de assinatura Família só roda na `main` confiável quando existem os três secrets `VIVI_FAMILY_KEYSTORE_BASE64`, `VIVI_FAMILY_STORE_PASSWORD` e `VIVI_FAMILY_KEY_ALIAS`. `publicar-familia.yml` prepara uma pré-release manual após as verificações. A configuração desses secrets ainda está pendente; o fluxo de assinatura automática não está pronto somente porque o YAML existe. O workflow histórico `entregar-apk-teste.yml` é específico para a entrega 0.5.
-
-Para esta entrega, `publicar-apk-preassinado.yml` recebe o instalador já assinado em uma branch separada de distribuição. Confere que o código coincide com o commit de origem, valida hashes, certificado e alinhamento, executa as verificações e publica o download. A chave privada permanece fora do Git e do instalador; nenhum binário de distribuição é adicionado à `main`.
+O workflow `gerar-apk.yml` compila e valida debug. A publicação manual de 0.7.0 usa `publicar-familia-0.7.0.yml` na `main`, com os secrets `VIVI_FAMILY_KEYSTORE_BASE64`, `VIVI_FAMILY_STORE_PASSWORD` e `VIVI_FAMILY_KEY_ALIAS`. A entrega exige que o APK corresponda a `docs/FAMILIA_CERT_SHA256.txt`, esteja alinhado e tenha pacote, ABI e versão esperados. Os workflows anteriores documentam as entregas históricas.
 
 A primeira compilação requer rede para ferramentas e bibliotecas. Áudios e modelo facial acompanham o app. Os testes Robolectric obtêm o Android instrumentado do Maven Central; após preencher os caches, o build pode usar `--offline`. As atividades locais funcionam offline; a pesquisa no YouTube e sua reprodução precisam de internet.
 

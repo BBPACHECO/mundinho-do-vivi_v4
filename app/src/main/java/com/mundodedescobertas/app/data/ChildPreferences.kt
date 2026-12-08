@@ -1,5 +1,7 @@
 package com.mundodedescobertas.app.data
 
+import com.mundodedescobertas.app.routine.RoutineCatalog
+
 /** Configurações locais. Intensidade, volume e velocidade são sempre normalizados. */
 data class ChildPreferences(
     val childName: String = "Vivi",
@@ -15,6 +17,9 @@ data class ChildPreferences(
     val vibration: Boolean = false,
     val sessionMinutes: Int = 0,
     val maxElements: Int = 8,
+    val routineOrder: List<String> = RoutineCatalog.normalizeOrder(emptyList()),
+    val medicineEnabled: Boolean = false,
+    val narrationVoice: String = "",
 ) {
     // Preferências individuais são preservadas ao entrar e sair do Modo Calminho.
     val effectiveAnimation: Float get() = if (reducedStimuli) 0f else if (calmMode) minOf(animationIntensity, .2f) else animationIntensity
@@ -30,6 +35,7 @@ data class ChildPreferences(
         gameSpeed = if (gameSpeed.isFinite()) gameSpeed.coerceIn(.25f, 1f) else .75f,
         sessionMinutes = if (sessionMinutes in listOf(0, 10, 20, 30, 45, 60)) sessionMinutes else 0,
         maxElements = maxElements.coerceIn(3, 12),
+        routineOrder = RoutineCatalog.normalizeOrder(routineOrder),
     )
 }
 private fun Float.safeUnit() = if (isFinite()) coerceIn(0f, 1f) else .5f

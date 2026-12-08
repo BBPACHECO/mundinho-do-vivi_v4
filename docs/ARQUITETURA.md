@@ -14,7 +14,9 @@ Jogos: simulação separada do Canvas, delta temporal limitado, pausa por ciclo 
 
 Câmera: CameraXImageAnalysis e MLKitbundled. QuadrosYUVstride-aware limitadosa640px, detecção local de landmarks, rotação/espelhamento/suavização, acessórios no referencial do rosto e malhaBitmapMesh para5deformações. Há um executor e uma entrega pendente de quadro; o pipeline é descartado ao sair/minimizar. Fotos salvam o mesmo bitmap filtrado após confirmação.
 
-Narração: somente vozespt-BR que não exijam rede; para ao sair/parar/navegar e encerra o motor com aActivity. Sem vozlocal o app não escolhe um fallback online.
+`RoutineCatalog` define 11 sequências com identificadores persistentes e 24 frases de comunicação. O DataStore guarda ordem, ativação da rotina de remédio e voz escolhida. A posição em uma rotina pertence à tela; a seleção de cartões de comunicação é usada somente para tocar a frase.
+
+`LocalNarrator` encontra os clipes MP3 locais pelo SHA-256 do texto. Usa `MediaPlayer` para os clipes e `TextToSpeech` para as falas variáveis e a voz do aparelho, com seleção restrita a vozes portuguesas offline. O volume efetivo integra a preferência, o volume geral e o Modo Calminho. Trocar de fala cancela a anterior. A navegação e a saída para segundo plano interrompem a narração e a destruição da Activity libera ambos os mecanismos.
 
 Meus Vídeos: biblioteca local de IDs e títulos aprovados, com pesquisa nativa nessa lista. A gestão adulta pesquisa no site oficial do YouTube em WebView e cadastra o vídeo escolhido; também aceita um link. O player incorporado oficial reproduz o vídeo online, sem extrair streams nem usar Media3 para baixar conteúdo do YouTube. Não há backend nem chave da YouTube Data API. A busca no site e o player dependem do serviço externo e não oferecem os filtros do YouTube Kids. Veja [VIDEOS_YOUTUBE](VIDEOS_YOUTUBE.md).
 

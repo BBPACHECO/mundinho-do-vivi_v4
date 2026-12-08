@@ -41,6 +41,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.compose.*
 import com.mundodedescobertas.app.audio.LocalNarrator
+import com.mundodedescobertas.app.audio.NARRATION_SAMPLE
+import com.mundodedescobertas.app.routine.*
 import com.mundodedescobertas.app.data.ChildPreferences
 import com.mundodedescobertas.app.ui.screens.*
 import com.mundodedescobertas.app.ui.theme.ViviTheme
@@ -70,17 +72,25 @@ private fun ViviApp(model: ViviViewModel, narrator: LocalNarrator) {
     val route = entry?.destination?.route ?: "home"
     // Non-saveable: rotation/recreation and backgrounding re-lock the adult area.
     var adultUnlocked by remember { mutableStateOf(false) }
-    val adultRoutes = setOf("parents", "art-library", "credits", "recordings", "manage-videos")
+    val adultRoutes = setOf("parents", "art-library", "credits", "recordings", "manage-videos", "manage-routines")
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
         val observer = LifecycleEventObserver { _,event -> if(event==Lifecycle.Event.ON_STOP) adultUnlocked=false }
         owner.lifecycle.addObserver(observer)
         onDispose {owner.lifecycle.removeObserver(observer)}
     }
-    LaunchedEffect(route) { narrator.stop(); if(route !in adultRoutes) adultUnlocked=false }
+    DisposableEffect(nav) {
+        val listener = androidx.navigation.NavController.OnDestinationChangedListener { _, destination, _ ->
+            narrator.stop()
+            if (destination.route !in adultRoutes) adultUnlocked = false
+        }
+        nav.addOnDestinationChangedListener(listener)
+        onDispose { nav.removeOnDestinationChangedListener(listener) }
+    }
     val settings = (state as? PreferencesState.Ready)?.value
-    LaunchedEffect(settings?.narrationEnabled, settings?.effectiveNarrationVolume) { narrator.stop() }
-    val title = when(route) { "parents" -> "Área dos responsáveis"; "art-library" -> "Desenhos e criações"; "credits" -> "Créditos e privacidade"; "recordings" -> "Músicas salvas"; "video-editor" -> "Meu Miniestúdio"; "manage-videos" -> "Vídeos dos responsáveis"; else -> ActivityArea.entries.firstOrNull{it.route==route}?.title.orEmpty() }
+    LaunchedEffect(settings?.narrationEnabled, settings?.effectiveNarrationVolume, settings?.narrationVoice) { narrator.stop() }
+    val activeRoutine = RoutineCatalog.routines.firstOrNull { it.id == entry?.arguments?.getString("routineId") }
+    val title = when(route) { "routine/{routineId}" -> activeRoutine?.title.orEmpty(); "manage-routines" -> "Organizar Minha Rotina"; "parents" -> "Área dos responsáveis"; "art-library" -> "Desenhos e criações"; "credits" -> "Créditos e privacidade"; "recordings" -> "Músicas salvas"; "video-editor" -> "Meu Miniestúdio"; "manage-videos" -> "Vídeos dos responsáveis"; else -> ActivityArea.entries.firstOrNull{it.route==route}?.title.orEmpty() }
     Scaffold(topBar={if(route!="home") TopAppBar(title={Text(title,style=MaterialTheme.typography.titleMedium)},navigationIcon={
         TextButton(onClick={narrator.stop();nav.popBackStack()},modifier=Modifier.heightIn(min=48.dp)) {
             val color=MaterialTheme.colorScheme.primary
@@ -100,7 +110,7 @@ private fun ViviApp(model: ViviViewModel, narrator: LocalNarrator) {
                 is PreferencesState.Failed -> Text(current.message,Modifier.align(Alignment.Center).padding(24.dp))
                 is PreferencesState.Ready -> {
                     val p=current.value
-                    val voiceAvailable by narrator.available.collectAsStateWithLifecycle()
+                    val voiceOptions by narrator.options.collectAsStateWithLifecycle()
                     val haptic=LocalHapticFeedback.current
                     var lastGreeting by remember { mutableLongStateOf(0L) }
                     NavHost(navController=nav,startDestination="home",
@@ -113,6 +123,19 @@ private fun ViviApp(model: ViviViewModel, narrator: LocalNarrator) {
                                 if(now-lastGreeting>4000) {narrator.speak("Oi! Vamos brincar?",p);lastGreeting=now}
                             })
                         }
+                        composable("routines") {
+                            RoutineList(p) { nav.navigate("routine/${it.id}") { launchSingleTop = true } }
+                        }
+                        composable("routine/{routineId}") { routineEntry ->
+                            val routine = RoutineCatalog.routines.firstOrNull { it.id == routineEntry.arguments?.getString("routineId") }
+                            if (routine != null && (routine.id != RoutineCatalog.MEDICINE || p.medicineEnabled)) {
+                                RoutinePlayer(routine, { narrator.speak(it, p) }, narrator::stop, { nav.popBackStack() })
+                            } else {
+                                LaunchedEffect(Unit) { nav.popBackStack() }
+                            }
+                        }
+                        composable("feelings") { FeelingsScreen { narrator.speak(it, p) } }
+                        composable("manage-routines") { if (adultUnlocked) ManageRoutines(p, model::update) }
                         composable("atelier") { PaintingScreen(p) }
                         composable("discover") { DiscoverScreen(p) { narrator.speak(it,p) } }
                         composable("dj") { DjScreen(p) }
@@ -125,9 +148,10 @@ private fun ViviApp(model: ViviViewModel, narrator: LocalNarrator) {
                         composable("credits") { CreditsScreen() }
                         composable("recordings") { AdultRecordingsScreen(p) }
                         composable("parents") {
-                            ParentsScreen(settings=p, voiceAvailable=voiceAvailable, update=model::update,
+                            ParentsScreen(settings=p, voiceOptions=voiceOptions, update=model::update,
                                 onOpenArtLibrary={nav.navigate("art-library")}, onOpenCredits={nav.navigate("credits")}, onOpenRecordings={nav.navigate("recordings")},
-                                onTestVoice={narrator.speak("Oi, ${p.childName}! Vamos descobrir coisas novas, no seu ritmo.",p)},
+                                onTestVoice={id -> narrator.speak(NARRATION_SAMPLE, p.copy(narrationVoice = id))},
+                                onOpenRoutines={nav.navigate("manage-routines") { launchSingleTop = true }},
                                 onOpenVideos={nav.navigate("manage-videos"){launchSingleTop=true}})
                         }
                     }

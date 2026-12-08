@@ -18,6 +18,12 @@ ML Kit Face Detection: Google; biblioteca Android distribuída pelo Google Maven
 https://developers.google.com/ml-kit/vision/face-detection
 Termos do detector e modelos: https://developers.google.com/ml-kit/terms
 
-Voz: pacote de texto para voz pt-BR offline instalado no Android. Nenhuma gravação de voz humana é distribuída como se fosse narração própria.
+Falas ausentes do pacote de narração podem usar uma voz portuguesa offline instalada no Android.
 
 Os sons reais têm créditos individuais abaixo. Ritmos, sintetizadores e efeitos digitais são criados pelo motor de áudio do aplicativo, e não representam gravações de animais.
+
+NARRAÇÃO INCORPORADA
+Voz feminina pt-BR sintetizada com Piper 1.9.0 e o modelo Faber (medium).
+Corpus brasileiro CC0 1.0, conforme a ficha do modelo. Crédito pela voz base: Cori Samuel, Hi-Fi TTS, leitora 92.
+https://huggingface.co/rhasspy/piper-voices/blob/7e394cbe8861b97c4b4bccbae60f2ce57dcd916f/pt/pt_BR/faber/medium/MODEL_CARD
+O manifesto e a ficha do modelo acompanham os clipes no APK.

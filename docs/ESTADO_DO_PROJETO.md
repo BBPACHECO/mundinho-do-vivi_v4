@@ -1,6 +1,6 @@
-# Estado — versão 0.6.1 para teste familiar
+# Estado — versão 0.7.0 para teste familiar
 
-A tela inicial atual possui seis acessos: cinco áreas locais e **Meus Vídeos**, uma seção opcional online do YouTube. **Meu Miniestúdio** continua dentro de **Caretas Divertidas**. O código da versão 0.6 inclui o editor; a publicação de um APK assinado e os resultados finais devem ser conferidos nas notas da entrega e em [VALIDACAO](VALIDACAO.md). Alterações locais não comprovam publicação em uma release.
+A tela inicial possui oito acessos. Sete áreas são locais, além de **Meus Vídeos**, uma seção opcional online do YouTube. **Meu Miniestúdio** continua dentro de **Caretas Divertidas**. O código da versão 0.6 inclui o editor; a publicação de um APK assinado e os resultados finais devem ser conferidos nas notas da entrega e em [VALIDACAO](VALIDACAO.md). Alterações locais não comprovam publicação em uma release.
 
 ## Implementado
 
@@ -10,6 +10,8 @@ A tela inicial atual possui seis acessos: cinco áreas locais e **Meus Vídeos**
 - **Jogos:** oito minijogos com interação, pausa, ajustes e construção em grade com salvamento.
 - **Câmera:** sete acessórios ou máscaras rastreados em 2D e cinco deformações reais de imagem, modelo incluído, permissão explícita e foto salva após confirmação.
 - **Vídeo:** importação de vídeo local de até 90 segundos e 500 MiB, cinco opções de cor, seis tipos de emoji com até oito inserções, seis sons locais com até 12 inserções, posição e intervalo dos emojis, gravação de câmera enquanto o vídeo passa e voz opcional. Filtros de voz original, neném, grave e robô. Renderização MP4 H264/AAC até HD e 30 FPS, reprodução do resultado, cancelamento e confirmação de salvamento na galeria. A edição vale para a sessão; o original é preservado. Veja [VIDEO_EDITOR](VIDEO_EDITOR.md).
+- **Minha Rotina:** 11 rotinas ilustradas com narração e controle de etapas, ordem configurável e rotina de remédio inicialmente desativada.
+- **Como estou hoje:** 24 cartões de comunicação falados, com ilustrações das regiões de dor. As seleções dos cartões são descartadas após o uso.
 - **Meus Vídeos:** biblioteca local de vídeos do YouTube aprovados pelos responsáveis, filtro por título e player oficial incorporado. A gestão adulta pesquisa no site do YouTube dentro do app ou cadastra um link e título. Não requer backend ou chave de API. A pesquisa online e a reprodução precisam de internet e de um WebView funcional. Veja [VIDEOS_YOUTUBE](VIDEOS_YOUTUBE.md).
 
 ## Limites dos vídeos online
@@ -36,7 +38,7 @@ O pacote de teste `com.mundodedescobertas.app.familia`, exibido como **Mundinho 
 
 - Faltam gravações naturais de cachorro, gato, pato, vaca, cavalo, leão, passarinho e macaco, além de risada, panela e vários objetos. Há corvo real. Os sons ausentes não foram substituídos por imitações sintetizadas. O acesso às fontes licenciadas depende da política de rede efetivamente aplicada.
 - Os 16 ritmos são padrões originais curtos do motor musical. O sequenciador usa um pad por vez. Timbres, sincronismo e resposta precisam de avaliação no aparelho.
-- As 260 entradas educativas usam arte vetorial procedural por tipo de objeto e algumas representações de categoria ou nome com legenda. Não são 260 ilustrações individuais feitas à mão. A narração usa TTS pt-BR offline do dispositivo; não foram produzidas gravações humanas próprias.
+- As 260 entradas educativas usam arte vetorial procedural por tipo de objeto e algumas representações de categoria ou nome com legenda. Não são 260 ilustrações individuais feitas à mão. A narração usa clipes pt-BR sintetizados incorporados e vozes instaladas para as demais falas. [Créditos de áudio](CREDITOS_AUDIO.md)
 - O sandbox é pequeno e em grade 2D. O quebra-cabeça usa peças retangulares. O suporte TalkBack individual a todos os objetos desenhados nos Canvas dos jogos permanece incompleto.
 - A detecção facial acompanha pontos, escala e inclinação em 2D. Não garante oclusão 3D, expressões ou estabilidade em qualquer ângulo. As deformações alteram pixels; a qualidade ainda precisa de avaliação. A câmera de filtros limita quadros a 640 px para conter custo e memória.
 - Acessibilidade gestual, desempenho, latência, temperatura, permissões e operações MediaStore/SAF devem ser testados no Galaxy A57.

@@ -2,6 +2,7 @@ package com.mundodedescobertas.app
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.mundodedescobertas.app.data.PreferencesRepository
+import com.mundodedescobertas.app.routine.RoutineCatalog
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -17,7 +18,14 @@ class PreferencesRepositoryTest {
         val file=temporary.newFolder().resolve("test.preferences_pb")
         var scope=CoroutineScope(SupervisorJob()+Dispatchers.IO)
         var repository=PreferencesRepository(PreferenceDataStoreFactory.create(scope=scope,produceFile={file}))
-        repository.update{it.copy(childName="Bia",calmMode=true,sessionMinutes=20)}
+        val initial = repository.preferences.first()
+        assertFalse(initial.medicineEnabled)
+        assertEquals(RoutineCatalog.routines.map { it.id }, initial.routineOrder)
+        repository.update {
+            it.copy(childName = "Bia", calmMode = true, sessionMinutes = 20,
+                medicineEnabled = true, narrationVoice = "example-pt-BR",
+                narrationVolume = .42f, routineOrder = listOf("sleep", "unknown", "sleep"))
+        }
         assertEquals("Bia",repository.preferences.first().childName)
         scope.coroutineContext[Job]!!.cancelAndJoin()
         scope=CoroutineScope(SupervisorJob()+Dispatchers.IO)
@@ -27,6 +35,10 @@ class PreferencesRepositoryTest {
             assertEquals("Bia",restored.childName)
             assertTrue(restored.calmMode)
             assertEquals(20,restored.sessionMinutes)
+            assertTrue(restored.medicineEnabled)
+            assertEquals("example-pt-BR", restored.narrationVoice)
+            assertEquals(.42f, restored.narrationVolume, 0f)
+            assertEquals(listOf("sleep") + initial.routineOrder.filterNot { it == "sleep" }, restored.routineOrder)
         } finally {scope.coroutineContext[Job]!!.cancelAndJoin()}
     }
     @Test fun `simultaneous updates do not overwrite unrelated preferences`() = runTest {

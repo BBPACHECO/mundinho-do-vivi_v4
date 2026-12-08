@@ -1,16 +1,27 @@
-# Teste familiar no Galaxy A57 — 0.6.0
+# Teste familiar no Galaxy A57 — 0.7.0
 
 Registre versão do Android/One UI, versão e origem do APK, mecanismo de voz, data, atividade e passos. Nenhum item é marcado automaticamente por compilar. Guarde exemplos curtos de falhas sem enviar imagens ou voz da criança desnecessariamente.
 
 ## Instalação, início e preferências
 
-- [ ] Instalar a edição **Mundinho do Vivi • Família** ao lado da versão antiga; conferir que ambas abrem e as criações antigas continuam no app anterior. Os dados não migram automaticamente.
-- [ ] Conferir os cinco acessos e os botões Voltar superior esquerdo e do Android.
+- [ ] Instalar o APK da nova release por cima da 0.6.1 **Mundinho do Vivi • Família**, sem desinstalar. Conferir pacote, versão, nome, preferências, desenhos e músicas locais após a instalação.
+- [ ] Conferir os oito acessos e os botões Voltar superior esquerdo e do Android.
 - [ ] Testar fonte grande, tela dividida, giro, TalkBack nos controles e toques sem precisão excessiva.
 - [ ] Testar a verificação adulta correta e incorreta; segundo plano e recriação bloqueiam novamente. A importação retorna à verificação sem perder o arquivo escolhido.
 - [ ] Conferir nome, volumes e todos os ajustes após fechar e reabrir. Desligar o Modo Calminho recupera as escolhas individuais.
 - [ ] Volume zero e narração desligada silenciam as atividades; vibração desligada é respeitada. O lembrete de pausa não perde progresso.
-- [ ] Abrir tudo em modo avião. TTS pt-BR local funciona ou sua ausência é informada, sem fila excessiva de falas.
+- [ ] Testar as atividades locais em modo avião. Meus Vídeos depende de conexão para reproduzir conteúdo do YouTube.
+
+## Minha Rotina, Como estou hoje e narração
+
+- [ ] Confirmar que Hora do remédio fica oculta por padrão. Na área adulta, ativá-la, conferir a presença na lista infantil, desativá-la e conferir novamente.
+- [ ] Organizar duas rotinas e confirmar a ordem após fechar e reabrir o app.
+- [ ] Abrir as 11 rotinas, verificar as figuras e ouvir a introdução. Usar Avançar, Passo anterior, Ouvir novamente, Terminar e Pular rotina.
+- [ ] Durante uma fala, voltar pelo cabeçalho e pelo botão do Android, trocar de passo e enviar o app para segundo plano. Conferir se a fala anterior para e se o retorno permite ouvir novamente.
+- [ ] Percorrer os 24 cartões. Conferir se cada um fala sua frase e se os cartões de dor destacam a região correspondente.
+- [ ] Em modo avião, ouvir a amostra e as falas da voz incorporada. Testar as letras A, E, I, O, U, Bê, Gê, Quê, Dáblio, Xis e Ípsilon e os números 0, 1, 3, 14, 16, 17, 20, 21 e 30.
+- [ ] Ouvir as amostras das vozes disponíveis, mudar a opção e ajustar o volume. Reabrir e conferir voz, volume, Modo Calminho e narração desligada. Testar uma fala variável com e sem voz offline instalada.
+- [ ] Usar TalkBack e fonte grande nos cartões, nos controles de passo e na organização das rotinas.
 
 ## Ateliê
 

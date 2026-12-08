@@ -21,6 +21,9 @@ class PreferencesRepository(private val store: DataStore<Preferences>) {
                 this[Reduced] = p.reducedStimuli; this[Calm] = p.calmMode
                 this[Vibration] = p.vibration; this[Session] = p.sessionMinutes
                 this[Elements] = p.maxElements
+                this[RoutineOrder] = p.routineOrder.joinToString(",")
+                this[Medicine] = p.medicineEnabled
+                this[NarrationVoice] = p.narrationVoice
             }
         }
     }
@@ -34,6 +37,9 @@ class PreferencesRepository(private val store: DataStore<Preferences>) {
         reducedStimuli = p[Reduced] ?: false, calmMode = p[Calm] ?: false,
         vibration = p[Vibration] ?: false, sessionMinutes = p[Session] ?: 0,
         maxElements = p[Elements] ?: 8,
+        routineOrder = p[RoutineOrder]?.split(",").orEmpty(),
+        medicineEnabled = p[Medicine] ?: false,
+        narrationVoice = p[NarrationVoice].orEmpty(),
     ).normalized()
 
     private companion object {
@@ -49,6 +55,9 @@ class PreferencesRepository(private val store: DataStore<Preferences>) {
         val Calm = booleanPreferencesKey("calm_mode")
         val Vibration = booleanPreferencesKey("vibration")
         val Session = intPreferencesKey("session_minutes")
+        val RoutineOrder = stringPreferencesKey("routine_order")
+        val Medicine = booleanPreferencesKey("medicine_enabled")
+        val NarrationVoice = stringPreferencesKey("narration_voice")
         val Elements = intPreferencesKey("max_elements")
     }
 }
