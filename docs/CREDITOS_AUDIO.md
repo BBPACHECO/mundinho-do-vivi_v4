@@ -52,7 +52,7 @@ Os SHA-256 dos FLAC originais e dos WAV processados estão em `credits.json`. As
 As falas incorporadas foram **sintetizadas** com Piper 1.9.0 e a voz feminina pt-BR Faber (medium). O conjunto cobre as rotinas, os 24 cartões, o cumprimento do mascote, as letras, os números de 0 a 30, as palavras de Descobrir e a amostra de voz. Os arquivos MP3 são mono, 22.050 Hz, 48 kb/s. O aplicativo distribui somente as falas renderizadas, junto com o manifesto de textos e hashes e a ficha da voz em `assets/narration/`.
 
 - Modelo, configuração e ficha Faber fixados no commit `7e394cbe8861b97c4b4bccbae60f2ce57dcd916f`. A ficha declara o corpus brasileiro sob CC0 e crédito pela voz base a **Cori Samuel**, leitora 92 do Hi-Fi TTS. [Ficha da voz Faber](https://huggingface.co/rhasspy/piper-voices/blob/7e394cbe8861b97c4b4bccbae60f2ce57dcd916f/pt/pt_BR/faber/medium/MODEL_CARD)
-- Corpus indicado pela ficha e dedicação CC0. [OHF Voice Datasets](https://github.com/OHF-Voice/voice-datasets/tree/main/pt_BR) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Corpus indicado pela ficha e dedicação CC0. [OHF Voice Datasets](https://github.com/OHF-Voice/voice-datasets/tree/master/pt_BR/faber) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - A voz foi renderizada com Piper e convertida com FFmpeg. Os executáveis, o modelo e os áudios de treinamento ficam fora do APK. [Piper](https://github.com/OHF-Voice/piper1-gpl) · [FFmpeg](https://ffmpeg.org/)
 
 Falas variáveis e demais textos usam uma voz portuguesa instalada e disponível offline, dando preferência à variante brasileira. Vozes fornecidas pelo Android pertencem aos seus respectivos fornecedores. A naturalidade e a inteligibilidade no alto-falante do Galaxy A57 fazem parte do checklist físico.

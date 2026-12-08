@@ -15,7 +15,7 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.util.Locale
 
-const val NARRATION_SAMPLE = "Oi! Vamos descobrir coisas novas. A letra Bê. A letra Quê. Zero, um, dois, três, dezesseis e trinta."
+const val NARRATION_SAMPLE = "Oi! Vamos descobrir coisas novas. Esta é a letra Bê, de bola. Esta é a letra Quê, de queijo. Zero, um, dois, três, dezesseis e trinta."
 data class NarrationOption(val id: String, val label: String)
 
 /** Reproduz clipes locais e usa somente vozes instaladas que dispensam rede. */

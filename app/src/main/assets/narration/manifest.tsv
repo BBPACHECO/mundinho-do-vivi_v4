@@ -1,5 +1,5 @@
 arquivo	texto do aplicativo	texto sintetizado	sha256 do MP3
-559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd.mp3	A	A letra A.	0036ec8b5c6e584b94f61e3452771795b19d4e7d2f116b3a810871e99fdf575b
+559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd.mp3	A	Esta é a letra: A.	7171d9bfa2c9c7bf63a715d289ac21ef1e779f24e5e3c10b0c26b7abe4e48a67
 6bc83511ea0e412e3cfe1763b890fde05bb0c6f18d75773dc60eb2ed5d4a0f89.mp3	A de Abacate. O abacate tem um caroço grande.	A, de Abacate. O abacate tem um caroço grande.	3878eefd36cd0bf4a34cbd167a8800d9a3eb7a02e067a8374da33d919f6688f5
 6239c8f1eaab0a5adda891243c375e587b4563102bc89eca30fa65f437b58be3.mp3	A de Abacaxi. O abacaxi tem uma coroa de folhas.	A, de Abacaxi. O abacaxi tem uma coroa de folhas.	d671c5a695f7894aaa81d28d08b4b6713018e49158f49e7bafad88764d559584
 f35fe3f23c53ead7e21419ebc6052a80923b617902ae444a5812938b4d2e7e57.mp3	A de Abelha. A abelha visita as flores.	A, de Abelha. A abelha visita as flores.	ee30fe2168b780f634a4094c560f81b35cbf5af1b6305201cf18e60fcdb33493
@@ -206,7 +206,7 @@ fcf8ad8f60de839de285f2501817c1de9d9df51b641ad108b3049c51f0d3c258.mp3	Gê de Goia
 85e72487bf9ec5d8d9d8b420899f5248b2d97e439245e248177321178869f299.mp3	Gê de Gota. Uma pequena gota pode cair da nuvem.	Gê de Gota. Uma pequena gota pode cair da nuvem.	728e7bd8217d59e1e9e785f308427b42c37888061b970ad9c29d13ae47475eda
 d24b23dbce550e9d7c0a80e88c23bf972987076afc987e7b34b5cd91cd139126.mp3	Gê de Guarda-chuva. O guarda-chuva ajuda a proteger da chuva.	Gê de Guarda-chuva. O guarda-chuva ajuda a proteger da chuva.	6c6c7d0af4fff31461d10b84df2a9b3b45ed75575576899f65432253f915527c
 ead6e1eb8bf0df1e74e8c195ac161e4c559edfdc81c1215b454ddf4eda4efa0e.mp3	Gê de Guitarra. A guitarra tem cordas para tocar.	Gê de Guitarra. A guitarra tem cordas para tocar.	fff6553a2fec63083faf9d532bac33952cd8724bcb1605db9c073c5bc3e0c6b8
-a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c.mp3	I	A letra I.	a320ba4de9d36f8607508e7830cc0980051758dbefc83320cb80856ebf3eb0ab
+a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c.mp3	I	Esta é a letra: I.	2ac2174978a48908399c7e4cca2472127b167607f67d3c0aa0af2697b09f8a90
 51b5a30509429e03361a673abd33ef93d0312b78d7403187d3b04f3f40085231.mp3	I de Iglu. O iglu pode ser construído com blocos de neve.	I, de Iglu. O iglu pode ser construído com blocos de neve.	2a9d0b31cffdf15178776f6541b59707fd4ca5d91320d7cc29e2240fbea02b20
 615cfb7ba1c27eb3161a5aeba98de86ab6ed399d09ef7a682b71fc8dbe1edc5d.mp3	I de Igreja. A igreja é um lugar de encontro e oração.	I, de Igreja. A igreja é um lugar de encontro e oração.	69bbce31a047df65d184ed7697e873ac4c53fe551753d066cd6b0d8575f823cf
 78fdbab8c5640eaa89d6db2a2f233b6f63845ca38b7a0c905f1d26fc7161cb4f.mp3	I de Iguana. A iguana é um réptil com uma longa cauda.	I, de Iguana. A iguana é um réptil com uma longa cauda.	394165ff87d1ee00232bea260f9c2b811a2f620ade310c8786375575a9b321bc
@@ -243,7 +243,7 @@ c396cdd7e4f02c8de13224467881d4fa3db07773664699483f4f7ccf38c8e6c2.mp3	Não quero	
 42252e070575ab5563c401f6f02d445e3f4bd0671bec1cf45a807a8726eda2ac.mp3	Não sei como estou	Não sei como estou.	6b4761ed0da7da58d5397d08897fdf4a672e9ea64403277ac3f972865148f821
 8cb50404662864a776b8306f35bed43bb4c666ec13ac9f8e419e0765f37ede66.mp3	O dia está acabando. Vamos descansar.	O dia está acabando. Vamos descansar.	36c28e519eb4e463de383ed09dc14184e41f145d3c46a30c099b299a16f723b2
 dbea52ce2906dc937279cfeaf11fb1692eb98555367cdfdd2191b364194db2b5.mp3	Oi! Vamos brincar?	Oi! Vamos brincar?	b1f8ff7f4e0abd9bd96d04caa7eaedb517bf2d138f7762d69b7cf188d60d787c
-3992971e7fe1aebc8d01a5ef1fe2274b147a2d69369955f7750b9ef2dd95ba72.mp3	Oi! Vamos descobrir coisas novas. A letra Bê. A letra Quê. Zero, um, dois, três, dezesseis e trinta.	Oi! Vamos descobrir coisas novas. A letra Bê. A letra Quê. Zero, um, dois, três, dezesseis e trinta.	58ac12d5f386085e4cdacff4ff856c66f9b7c969cd983bb2354e1b2184b61e47
+979013025947fd4c5fe548ee51503acb7fa1e0a93588729e84872c8b4b61794d.mp3	Oi! Vamos descobrir coisas novas. Esta é a letra Bê, de bola. Esta é a letra Quê, de queijo. Zero, um, dois, três, dezesseis e trinta.	Oi! Vamos descobrir coisas novas. Esta é a letra Bê, de bola. Esta é a letra Quê, de queijo. Zero, um, dois, três, dezesseis e trinta.	8dd4191ee53bac292d3c915e28ef100ef4d85e5ed500c748cabc43ce72cf925c
 47258ec9de2a76d1d2487cce8ca17eda71248459381b0bf33c67ba51789238d0.mp3	Pegue sua escova.	Pegue sua escova.	7424cc13010091b77bb86b77571f6b6acef98d5a6bbf900b5f40e74cc2acfeaf
 743b742d88050964f30897b5fa33759ccfd2bcbe4a01695d6f8623ee6cc11c2d.mp3	Pegue um brinquedo de cada vez.	Pegue um brinquedo de cada vez.	147f2dadc4c648d6df8468b796e06df164160c939425a038c30d933b90f8d9d5
 365a573445a8e8ef612b1843af02b5a21835d87f61e3236b3865410c2fc1958e.mp3	Peça ajuda se quiser.	Peça ajuda se quiser.	f82c1138d1c692326b9335bb54f35ce5d8dbf27c31295011c551b4c3d098e807
@@ -293,7 +293,7 @@ eb7cca6a021d0d32b1c4459d8a0edab383be9f255be44b5b454d68effca4e6ee.mp3	Tê de Trem
 0657b804c4f4dac5293d1f97d8ed8e57cb6d889cb5626deddc748a908c9bac73.mp3	Tê de Tubarão. O tubarão é um peixe que vive na água.	Tê de Tubarão. O tubarão é um peixe que vive na água.	9e273465efbb154c211fe4a560fa1b6589e2531f0949c6fb7af86db6d8f7adbd
 cef4521ef09e9c22945344b65e8291ffa49d4294f65fa30eb7624f0a37b974f3.mp3	Tê de Tucano. O tucano tem um bico grande e colorido.	Tê de Tucano. O tucano tem um bico grande e colorido.	b814a7d8c379c0a0c7a667addefb6c317039a2a29e054dc1f8479ab36dc42c50
 8f41ac330f9dbab7a48d71ebc849277eee9195db76404be8cd5dce43adf86904.mp3	Tê de Tênis. O tênis protege o pé nas brincadeiras.	Tê de Tênis. O tênis protege o pé nas brincadeiras.	601890e46f39d080d42427ef273a37c900a5bffec3fb9fe9a13311e7c89cfd78
-a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7.mp3	U	A letra U.	c646e2d1fc826b0035ad833337cd17c4414d02e2f951cb9aa14883e021bdcec2
+a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7.mp3	U	Esta é a letra: U.	ceb01de72c9286d37ec696b1233a7b6498fea90674b4fd27ad9f31edf25cce32
 f38a0cbada7caa115a1bed15f2ea5e2deb21e1cfaa3992fbb7ef5964b727a175.mp3	U de Ukulele. O ukulele é um pequeno instrumento de cordas.	U, de Ukulele. O ukulele é um pequeno instrumento de cordas.	0c7a19829a687ef8884b8482a669df29d1ec8ed6fae5f1ba25b80a16b399369d
 90fc5de80b90d5ade938f70112b589966f42a7e7eb03f531ee117b285d9a8f56.mp3	U de Umbu. O umbu é uma pequena fruta do umbuzeiro.	U, de Umbu. O umbu é uma pequena fruta do umbuzeiro.	29500caae1e19e25f38c566be622c70a5a767a10a1343a26bfa683a1a1a36384
 4105e245d16a858db0c2a982639b3f67cec8eb7210086c76f80e44e6a14b8b04.mp3	U de Unicórnio. O unicórnio é um animal das histórias.	U, de Unicórnio. O unicórnio é um animal das histórias.	22fb3b56a7c47bdc66a606c2d557fd4ead58e16676da978d2c167e029c2fff83
@@ -376,7 +376,7 @@ cf299ac3108868021937b4016862498a3fd43a446f1b63ec41ebfddf4f020995.mp3	vinte e qua
 964efdd77b2f94aeff68d86eda7b605773bd5306ecbf54e4586398cb22fd1471.mp3	vinte e três	vinte e três.	12f407d04ab07cdd2bb676652b4efd388e6f700fb8255eb443228c171f2b1317
 a1f82cc7124bd7a3f7cd5087c4a6241a547eaa07023a4d4a3c84a6170932af7e.mp3	vinte e um	vinte e um.	58979cb4c681a01c72b97662bb75ccb051c6b729235dbd7111a9ad5fe9b31754
 f9194e73f9e9459e3450ea10a179cdf77aafa695beecd3b9344a98d111622243.mp3	zero	zero.	f211b24f0135e546b2ded4c8ffa38b59244ffacb520ea4e9c21f19161555812a
-a755f65d4e5201d92b6f264d1508ea0bec9913dd7b20a96ebde25de3cda84a84.mp3	É	A letra É.	60c6fa37d223849db2fbe6fc202929f99ca05d62dedce3b82c5e6e9e0998aa5e
+a755f65d4e5201d92b6f264d1508ea0bec9913dd7b20a96ebde25de3cda84a84.mp3	É	Esta é a letra: É.	a3d5badeee8b07bd2ca3a011c10bad223e78c142330a043b6e70b893d349e4da
 e4dc504fa9d5945e4721a230afda5fae1bb681987aab7018bd5a43a6bc63045b.mp3	É de Elefante. O elefante tem uma tromba comprida.	É de Elefante. O elefante tem uma tromba comprida.	50ef8e8c1568a1691c00d8ec2731d69fa29372b2dd76c657b574f8fd6e0d9692
 1852150f3d00123834014de09e2975e0b4b21417249e66230ebe4ca2ed666438.mp3	É de Envelope. Uma carta cabe no envelope.	É de Envelope. Uma carta cabe no envelope.	e77438932c75f3db8d4ce2f3ec5b93c943a36e516f5e0eebf7b90aad8f1f81b4
 83394da683f27b2478dff55f9b42752b3591b04b679c1a996c7336fe01137a0c.mp3	É de Ervilha. A ervilha fica dentro de uma vagem.	É de Ervilha. A ervilha fica dentro de uma vagem.	78693aa7317c1775db9eed1d562f9bc6f18a938ff7bbfffd07fab09293f257b4
@@ -398,7 +398,7 @@ e751ba92f7ed3515fcdf1e78ed2cbde9234d0a49a3af82d467cb5cc398fc76dc.mp3	Ípsilon de
 cc311eabc039702c4877135abb44b1b733635e976b99de20fb4e64e6d04b01b2.mp3	Ípsilon de Yumi. Yumi é o nome desta personagem.	Ípsilon de Yumi. Yumi é o nome desta personagem.	813382c1cb57162c534ab294317e24b1677827ce44ee4cd94c789b98beced5ff
 b2792c244a7c363918d009d9e19af70ab77de8860c3c83e321c72773ddfe1cc8.mp3	Ípsilon de Yuri. Yuri é o nome deste personagem.	Ípsilon de Yuri. Yuri é o nome deste personagem.	04531971615ee76f79948a34de369f4f9aae6a2b6bbc5e6f2810f472411045f1
 2bc5b89e315774e606a62a0d1d69fb1cd329bfc11c8118e8de8e7b576f4b1485.mp3	Ípsilon de Yves. Yves é o nome deste personagem.	Ípsilon de Yves. Yves é o nome deste personagem.	323938be81976f2fcc4e6e673ac766300fed1edfe6995259a8062b4ed3fd4e7d
-afa8ed87d938c954a8ce832d0166dcd3b4b18b43b658f7941c0e3bb542314e84.mp3	Ó	A letra Ó.	1f9290064078f2a747c45875d0f50b327aab5d54c162070d26e6b8e1b0f00874
+afa8ed87d938c954a8ce832d0166dcd3b4b18b43b658f7941c0e3bb542314e84.mp3	Ó	Esta é a letra: Ó.	68c6b023ba98ae4041ace1c2403104be2e8e501916f618f3fc11fbf47e45e37b
 f243cca17cbc8be083099b7b232536f4a47688b6067436182aecfc4ea7518f57.mp3	Ó de Olho. O olho ajuda a enxergar.	Ó de Olho. O olho ajuda a enxergar.	e4c34991333f36afdd9972e80bb1db4ae2285ef02c1011f0f6752fb171a962ad
 bdba10393ce2e35dbd940e789344cb26c29fdea8b66830d7ab464d7acf2cf659.mp3	Ó de Onça. A onça tem manchas na pelagem.	Ó de Onça. A onça tem manchas na pelagem.	3075b18ce41ae3a0ce52927bcd54e4ce03a02df90a8f2614c35ff0af9c888984
 72d0da859af16c6cf180232afbb0fb0c9279f05a87e17effe689c81957be1350.mp3	Ó de Orelha. A orelha faz parte do nosso corpo.	Ó de Orelha. A orelha faz parte do nosso corpo.	29d1c74d007eb645a63acbbb2628513f47895187e550bf11543630f1188411e3
